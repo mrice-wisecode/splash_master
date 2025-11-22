@@ -128,8 +128,6 @@ class _VideoSplashState extends State<VideoSplash> {
         final file = File.fromRawPath(bytesSource.bytes);
         controller = VideoPlayerController.file(file);
         break;
-      default:
-        throw SplashMasterException(message: 'Unknown source found.');
     }
     return controller;
   }

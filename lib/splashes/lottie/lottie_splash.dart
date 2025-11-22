@@ -104,8 +104,6 @@ class LottieSplash extends StatelessWidget {
         return NetworkLottie(networkFileSource.path);
       case BytesSource bytesSource:
         return MemoryLottie(bytesSource.bytes);
-      default:
-        throw SplashMasterException(message: 'Unknown source found.');
     }
   }
 }

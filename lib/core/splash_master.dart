@@ -25,7 +25,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:splash_master/splash_master.dart';
 import 'package:splash_master/splashes/lottie/lottie_splash.dart';
-import 'package:splash_master/splashes/rive/rive_splash.dart';
 import 'package:splash_master/splashes/video/video_splash.dart';
 
 class SplashMaster extends StatefulWidget {
@@ -39,12 +38,7 @@ class SplashMaster extends StatefulWidget {
     this.onSourceLoaded,
     this.backGroundColor,
   })  : splashMediaType = SplashMediaType.lottie,
-        videoConfig = null,
-        riveConfig = null,
-        assert(
-          source is! RiveArtboardSource,
-          "RiveArtboardSource is not supported for lottie splash",
-        );
+        videoConfig = null;
 
   /// Set video as splash screen
   const SplashMaster.video({
@@ -56,25 +50,7 @@ class SplashMaster extends StatefulWidget {
     this.onSourceLoaded,
     this.backGroundColor,
   })  : splashMediaType = SplashMediaType.video,
-        lottieConfig = null,
-        riveConfig = null,
-        assert(
-          source is! RiveArtboardSource,
-          "RiveArtboardSource is not supported for video splash",
-        );
-
-  /// Set rive as splash screen
-  const SplashMaster.rive({
-    super.key,
-    this.nextScreen,
-    required this.source,
-    this.customNavigation,
-    this.riveConfig,
-    this.onSourceLoaded,
-    this.backGroundColor,
-  })  : splashMediaType = SplashMediaType.rive,
-        lottieConfig = null,
-        videoConfig = null;
+        lottieConfig = null;
 
   /// Source for the media which needs to be shown as splash screen.
   final Source source;
@@ -93,10 +69,6 @@ class SplashMaster extends StatefulWidget {
   /// A config class for video splash. Controls how a video player preview will
   /// look.
   final VideoConfig? videoConfig;
-
-  /// A config class for rive splash. Controls how a rive animation will
-  /// look.
-  final RiveConfig? riveConfig;
 
   /// [backGroundColor] of the screen when video or lottie is being displayed using aspect ratio
   final Color? backGroundColor;
@@ -178,13 +150,6 @@ class _SplashScreenState extends State<SplashMaster> {
         return VideoSplash(
           source: source,
           videoConfig: widget.videoConfig,
-          backGroundColor: widget.backGroundColor,
-          onSplashDuration: _updateSplashDuration,
-        );
-      case SplashMediaType.rive:
-        return RiveSplash(
-          source: source,
-          riveConfig: widget.riveConfig ?? const RiveConfig(),
           backGroundColor: widget.backGroundColor,
           onSplashDuration: _updateSplashDuration,
         );
